@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorial</title>
+</head>
+
+<body>
+    <p>Enter Number:<input type="text" id="txt1"><span id="er1"></span></p>
+    <button type="button" onclick="Factorial()">Submit</button>
+    <p>Factorial Result: <span id="sp1"></span></p>
+    <script>
+        function Factorial() {
+            var t1, t2, t3, s1, a, b, c = 1;
+            t1 = document.getElementById("txt1");
+            s1 = document.getElementById("sp1");
+            er1 = document.getElementById("er1");
+            a = t1.value;
+            er1.innerHTML = "";
+            if (a < 0) {
+                er1.innerHTML = "Enter Positive NUmber";
+                t1.select();
+
+            }
+            if (a == 0 || a == "") {
+                t1.focus();
+                alert("Enter Number");
+            }
+            else {
+                for (b = 1; b <= a; b++) {
+                    c = c * b;
+                }
+                s1.innerHTML = c;
+            }
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation</title>
+
+</head>
+
+<body>
+    <P>Name <input id="txt1"><span id="ersp1"></span></P>
+    <P>Address <input id="txt2"><span id="ersp2"></span></P>
+    <P>Contact <input id="txt3"><span id="ersp3"></span></P>
+    <P>Email <input id="txt4"><span id="ersp4"></span></P>
+    <P>Password <input id="txt5"><span id="ersp5" style="padding: 20px;"></span><img id="img1" src="closeeye.png" onclick="c()"
+            style="margin: 0px -10px; width: 12px;height:12px;border: 1px solid black;"></P>
+    <P>Confirm Password <input id="txt6"><span id="ersp6"></span></P>
+    <button onclick="A()">Register</button>
+    <script>
+        function A() {
+            var t1, t2, t3, t4, t5, t6, e1, e2, e3, e4, e5, e6, a1, a2, a3, a4, a5, a6, flag = true;
+            t1 = document.getElementById("txt1");
+            t2 = document.getElementById("txt2");
+            t3 = document.getElementById("txt3");
+            t4 = document.getElementById("txt4");
+            t5 = document.getElementById("txt5");
+            t6 = document.getElementById("txt6");
+            e1 = document.getElementById("ersp1");
+            e2 = document.getElementById("ersp2");
+            e3 = document.getElementById("ersp3");
+            e4 = document.getElementById("ersp4");
+            e5 = document.getElementById("ersp5");
+            e6 = document.getElementById("ersp6");
+            a1 = t1.value;
+            a2 = t2.value;
+            a3 = t3.value;
+            a4 = t4.value;
+            a5 = t5.value;
+            a6 = t6.value;
+            e1.innerHTML = "";
+            e2.innerHTML = "";
+            e3.innerHTML = "";
+            e4.innerHTML = "";
+            e5.innerHTML = "";
+            e6.innerHTML = "";
+            if (a1 == 0 || a1 == null) {
+                alert("Enter NAme");
+                e1.innerHTML = "*";
+                t1.focus();
+            }
+            else if (isitword(a1) == false) {
+                e1.innerHTML = "Enter Letter only";
+                t1.focus();
+            }
+            else if (a2 == 0 || a2 == null) {
+                alert("Enter Address");
+                e2.innerHTML = "*";
+                t2.focus();
+            }
+            else if (a3 == 0 || a3 == null) {
+                alert("Enter Contact");
+                e3.innerHTML = "*";
+                t3.focus();
+            }
+
+            else if (check_number(a3) == false) {
+                e3.innerHTML = "ENter 10 digit Number";
+                t3.focus();
+            }
+
+            else if (a4 == 0 || a4 == null) {
+                alert("Enter Email");
+                e4.innerHTML = "*";
+                t4.focus();
+            }
+            else if (a5 == 0 || a5 == null) {
+                alert("Enter Password");
+                e5.innerHTML = "*";
+                t5.focus();
+            }
+            else if (a6 == 0 || a6 == null) {
+                alert("Enter Final PAssword");
+                e6.innerHTML = "*";
+                t6.focus();
+            }
+            else if (check_password(a5, a6) == false) {
+                e5.innerHTML = "Check the password again";
+                t5.value = "";
+                t6.value = "";
+                t5.focus();
+            }
+            else {
+                flag = true;
+            }
+            //new if
+            if (flag == true) {
+                t4.value = a4 + "@gmail.com";
+
+            }
+        }
+        function c() {
+            var mg, tv;
+            mg = document.getElementById("img1");
+            tv = document.getElementById("txt5");
+            if (tv.type == "password") {
+                tv.type = "text";
+                mg.src = "openeye.png";
+            }
+            else {
+                tv.type = "password";
+                mg.src = "closeeye.png";
+            }
+        }
+
+
+        function isitword(q) {
+            var n = q.length, f = true;
+            for (i = 0; i < n; i++) {
+                f = true;
+                var x = q.charAt(i);
+                if (x >= 'a' && x <= 'z' || x >= 'A' && x <= 'Z') {
+
+                }
+                else {
+                    f = false;
+                    return f;
+                }
+            }
+            return f;
+        }
+        function check_number(q) {
+            var ep = parseInt(q);
+            if (ep < 9999999999 && ep > 6000000000) {
+                return true
+            }
+            else {
+
+                return false;
+            }
+        }
+        function check_password(q1, q2) {
+            if (q1 == q2) { return true; }
+            else { return false; }
+        }
+    </script>
+</body>
+
+</html>

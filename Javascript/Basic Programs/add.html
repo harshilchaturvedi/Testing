@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* button
+        {
+            height: 15px; width: 15px;
+        } */
+    </style>
+</head>
+
+<body>
+    <p>Enter A:<input type="text" id="txt1"></p>
+    <p>Enter B:<input type="text" id="txt2"></p>
+    <button type="button" onclick="Add()" ondblclick="Addtwice()">Submit</button>
+    <p>Result: <span id="sp1"></span></p>
+    <script>
+        function Add() {
+
+            var t1, t2, t3, s1, a, b, c;
+            t1 = document.getElementById("txt1");
+            t2 = document.getElementById("txt2");
+            s1 = document.getElementById("sp1");
+            a = t1.value;
+            b = t2.value;
+            if (a == null || a == "") {
+                alert("Enter the first number");
+                t1.focus();
+            }
+            else if (b == null || b == "") {
+                alert("Enter the second number");
+                t2.focus();
+            }
+            else {
+
+                c = parseInt(a) + parseInt(b);
+                s1.innerHTML = c;
+            }
+        }
+        function Addtwice() {
+            var t1, t2, t3, s1, a, b, c;
+            t1 = document.getElementById("txt1");
+            t2 = document.getElementById("txt2");
+            s1 = document.getElementById("sp1");
+            a = t1.value;
+            b = t2.value;
+            if (a == null || a == "") {
+                alert("Enter the first number");
+                t1.focus();
+            }
+            else if (b == null || b == "") {
+                alert("Enter the second number");
+                t2.focus();
+            }
+            else {
+
+                c = 2*(parseInt(a) + parseInt(b));
+                s1.innerHTML = c;
+            }
+        }
+    </script>
+</body>
+
+</html>

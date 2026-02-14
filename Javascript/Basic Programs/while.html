@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While Loop</title>
+</head>
+
+<body>
+    <p>Enter Range:<input type="text" id="txt1"><span id="er1"></span></p>
+    <button onclick="A()">Submit</button>
+    <p>Result: <span id="sp1"></span></p>
+    <script>
+        function A() {
+            var t1, t2, t3, s1, a, c = 1;
+            t1 = document.getElementById("txt1");
+            s1 = document.getElementById("sp1");
+            er1 = document.getElementById("er1");
+            a = t1.value;
+            er1.innerHTML = "";
+            if(a<=0)
+            {
+                er1.innerHTML = "Enter the Correct Number";
+                t1.select();
+            }
+            else if (a == null || a == "") {
+                alert("Enter Number");
+                t1.focus();
+            }
+            else {
+                var b = "";
+                while(c<=a)
+                {
+                    b = b+c+" ";
+                    c++;
+                }
+                s1.innerHTML = b;
+            }
+
+        }
+    </script>
+</body>
+
+</html>
